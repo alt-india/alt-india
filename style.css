@@ -1,0 +1,1092 @@
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+   font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased; /* Makes text look sharper on Mac/Chrome */
+    -moz-osx-font-smoothing: grayscale;
+    /* background: url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1920&q=80'); */
+    background-size: cover;
+    height: 200vh; /* Extra height to test scrolling */
+}
+
+/* Positioning the Nav Container */
+.navbar-container {
+    position: fixed;
+    top: 25px; /* Spaces it from the top like the design */
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: center;
+    padding: 0 20px;
+    z-index: 1000;
+}
+
+/* The Glass Effect Nav Bar */
+.glass-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 1240px;
+    padding: 10px 40px 10px 15px;;
+    border-radius: 13px;
+
+    /* THE BALANCE: Visible blur + Readable text */
+    /* Increased opacity to 0.75 to give the black text a solid surface */
+    background: rgba(255, 255, 255, 0.65); 
+    
+    /* Reduced blur to 20px so the background shapes don't "wash out" the text */
+    backdrop-filter: blur(20px) saturate(160%); 
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    
+    /* Stronger border and shadow to define the edges */
+    border: 1px solid rgba(255, 255, 255, 0.8); 
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+/* Logo Styling */
+.logo {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+.logo-img {
+    /* Adjust height to match your new taller navbar */
+    height: 50px; 
+    width: auto; /* Maintains the original aspect ratio */
+    display: block;
+    object-fit: contain;
+    border-radius: 10px;
+}
+
+.logo-icon {
+    color: #e63946; /* Matching the red accent in your image */
+}
+
+/* Navigation Menu */
+.nav-menu {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: #000000;
+    font-size: 16px;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.nav-link:hover {
+    color: #e63946;
+}
+
+.nav-link.active {
+    color: #e63946; /* The first item highlight */
+}
+
+/* Professional Dark Button */
+.cta-button {
+    background-color: #111827;
+    color: white;
+    padding: 15px 24px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    transition: all 0.3s ease;
+   margin-left: auto; /* This pushes the button as far right as possible */
+    margin-right: -25px;
+}
+
+.btn-arrow {
+    width: 26px;  /* Adjust based on your font size */
+    height: auto; /* Maintains the aspect ratio of arrow.png */
+    display: block;
+    object-fit: contain;
+    /* Optional: If the arrow looks too high or low, use vertical-align */
+    vertical-align: middle;
+}
+.btn-primary:hover {
+    background-color: #000;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.arrow {
+    font-size: 12px;
+}
+
+/* Hero Placeholder Background */
+.hero-placeholder {
+    height: 100vh;
+}
+/* --- MOBILE DRAWER STYLES --- */
+
+.hamburger-btn {
+    display: none;
+    background: #111827;
+    border: none;
+    padding: 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.hamburger-btn span {
+    display: block;
+    width: 18px;
+    height: 2px;
+    background: white;
+}
+
+.mobile-wrapper {
+    position: fixed;
+    top: 0;
+    left: -100%; /* Hidden off-screen */
+    width: 100%;
+    height: 100%;
+    /* background: rgba(0, 0, 0, 0.4); */
+    z-index: 2000;
+    transition: left 0.4s ease;
+}
+
+.mobile-wrapper.active {
+    left: 0; /* Slides in */
+}
+
+.mobile-drawer {
+    width: 80%;
+    max-width: 320px;
+    height: 100%;
+    background: white;
+    padding: 20px;
+}
+
+.drawer-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 15px;
+    margin-bottom: 10px;
+}
+
+.close-btn {
+    font-size: 30px;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.mobile-nav-list {
+    list-style: none;
+}
+
+.mobile-nav-list li a {
+    display: block;
+    padding: 25px 0;
+    color: #000;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: 500;
+    border-bottom: 1px solid #f5f5f5; /* Movers style lines */
+}
+
+@media (max-width: 1024px) {
+    .nav-menu, .nav-actions { display: none !important; }
+    .hamburger-btn { 
+      display: flex !important;
+        margin-right: -20px; }
+}
+
+/* Hero section */
+/* --- HERO SECTION WITH SOFT ORANGE GLOW --- */
+
+/* Hide the line break on mobile devices */
+.desktop-only {
+    display: none;
+}
+
+.hero-section {
+    /* Reduced from 140px/86px to move text higher up */
+    padding-top: 185px; 
+    min-height: 100vh;
+    display: flex;
+    align-items: flex-start;
+    /* Aligns the content container itself to the left of the screen */
+    justify-content: flex-start; 
+    background-color: #ffffff;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-content {
+    /* Keep max-width for large screens but remove 'margin: 0 auto' to un-center it */
+    max-width: 1600px;
+    width: 100%;
+    /* margin: 0 auto;  <-- REMOVE THIS to move the block left */
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0;
+    /* This padding now controls exactly how far from the left edge the text starts */
+ padding: 0 5% 0 5%;
+    gap: 20px;
+}
+
+.hero-text {
+ flex: 0 1 55%;
+    max-width: 750px;/* Limits width so it doesn't crowd the image */
+    text-align: left; 
+    margin-left: 0;
+    z-index: 5;
+    /* Ensures the text doesn't hit the image too early */
+    /* max-width: 650px;  */
+}
+
+.hero-text .badge {
+    color: #e75500;
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.hero-text h1 {
+    font-size: 58px;
+    line-height: 1.1;
+    color: #111827;
+    margin: 23px 0; /* Reduced margin to tighten vertical space */
+    font-weight: 700;
+}
+
+.hero-text h1 br {
+    display: block;
+}
+
+.hero-text .highlight {
+    color: #e75500; /* The red color from your reference image */
+}
+
+.hero-text p {
+    font-size: 16px;
+    color: #4b5563;
+    line-height: 1.6;
+    max-width: 640px;
+}
+
+/* Image Side Styles */
+/* THE HERO GLOW CONTAINER */
+/* THE HERO GLOW CONTAINER */
+.hero-image-container {
+  flex: 0 1 45%;
+    position: relative;
+    display: flex;
+    justify-content: flex-end;
+    align-items: right;
+    z-index: 1;
+    margin-top: 40px; /* Adjust based on your layout */
+}
+
+/* THE GLOW EFFECT */
+.orange-glow {
+    position: absolute;
+    /* Offset to the top-right like the Movers reference */
+    top: 40%;
+    /* left: 90%; */
+    right: -900px;
+    transform: translate(-50%, -50%);
+    
+    /* Size of the glow area */
+    width: 750px;
+    height: 900px;
+    
+    /* Soft Radial Gradient: Soft orange center fading to transparent */
+    background: radial-gradient(
+        circle, 
+        rgba(255, 122, 92, 0.3) 0%,   /* Movers Orange-Red Shade */
+        rgba(255, 122, 92, 0.1) 40%, 
+        rgba(255, 255, 255, 0) 70%
+    );
+    
+    /* This creates the 'airbrushed' soft light look */
+    filter: blur(80px); 
+    z-index: -1; /* Puts it behind the image */
+    pointer-events: none;
+}
+
+/* Ensure the image sits on top of the glow */
+.hero-main-img {
+    position: relative;
+    z-index: 2;
+   width: 100%;
+    max-width: 600px; 
+    /* INCREASED: Forces the image to be taller */
+    height: 450px;
+    border-radius: 20px;
+}
+
+@media (min-width: 1024px) {
+    .desktop-only {
+        display: inline;
+    }
+}
+
+.hero-features {
+    display: flex;
+    gap: 28px;
+    margin-top: 88px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.feature-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 16px;
+    color: #374151;
+    font-weight: 500;
+}
+
+.feature-item img {
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+}
+
+.hero-cta {
+    display: flex;
+    gap: 26px;
+    margin-top: 12px;
+    align-items: center;
+}
+
+/* Download Brochure - Orange */
+.btn-brochure {
+    background: #f97316;
+    color: #ffffff;
+    padding: 18px 36px;
+    font-size: 16px;
+    border-radius: 50px 50px 50px 50px;
+    text-decoration: none;
+    font-weight: 600;
+    /* font-size: 15px; */
+    transition: 0.25s ease;
+}
+
+.btn-brochure:hover {
+    background: #ea580c;
+}
+
+/* Apply Now - White */
+.btn-apply {
+    background: #ffffff;
+    color: #111827;
+    padding: 18px 36px;
+    font-size: 16px;
+    border-radius: 50px 50px 50px 50px;
+    text-decoration: none;
+    font-weight: 600;
+    /* font-size: 15px; */
+
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+    transition: 0.25s ease;
+}
+
+.btn-apply:hover {
+    transform: translateY(-2px);
+}
+
+/* HERO MOBILE RESPONSIVE */
+
+@media (max-width: 768px) {
+
+    .hero-section {
+        min-height: auto;
+        padding-top: 110px;
+    }
+
+    .hero-content {
+        flex-direction: column;
+        text-align: left;
+        gap: 30px;
+    }
+
+    .hero-text {
+        max-width: 100%;
+    }
+
+    .hero-text h1 {
+        font-size: 36px;
+        line-height: 1.2;
+    }
+
+    .hero-text p {
+        font-size: 16px;
+    }
+
+    /* Feature icons wrap nicely */
+    .hero-features {
+        gap: 16px;
+    }
+
+    .feature-item {
+        font-size: 14px;
+    }
+
+    /* CTA buttons stack */
+    .hero-cta {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .hero-cta a {
+        width: 100%;
+        text-align: center;
+    }
+
+    /* IMAGE MOVES TO BOTTOM */
+    .hero-image-container {
+        margin-top: 30px;
+        justify-content: center;
+        width: 100%;
+    }
+
+    .hero-main-img {
+        width: 100%;
+        max-width: 420px;
+        border-radius: 16px;
+    }
+
+    /* Adjust glow */
+    .orange-glow {
+        width: 500px;
+        height: 500px;
+        left: 50%;
+        top: 50%;
+    }
+
+}
+
+/* auto scroll */
+/* MARQUEE SECTION */
+
+.scroll-marquee {
+    width: 100%;
+    overflow: hidden;
+    background: #ffffff;
+    padding: 28px 0;
+}
+
+.marquee-track {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    width: max-content;
+
+    animation: marqueeScroll 25s linear infinite;
+}
+
+.marquee-item {
+    font-size: 34px;
+    font-weight: 700;
+    color: #000;
+    white-space: nowrap;
+}
+
+.marquee-star {
+    font-size: 36px;
+    font-weight: 700;
+    color: #ea580c;
+}
+
+@keyframes marqueeScroll {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+/* carousal */
+/* --- UNIVERSITY CAROUSEL SECTION --- */
+.uni-carousel-section {
+    padding: 80px 5%;
+    background-color: #ffffff;
+    margin-top: 30px;
+}
+
+.uni-container {
+    max-width: 1340px;
+    margin: 0 auto;
+}
+
+.uni-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.uni-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #4b5563;
+    margin-bottom: 15px;
+}
+
+.uni-badge .dot {
+    width: 8px;
+    height: 8px;
+    background-color: #e75500;
+    border-radius: 50%;
+}
+
+.uni-headline {
+    font-size: 42px;
+    color: #111827;
+    margin-bottom: 20px;
+    font-weight: 700;
+}
+
+.uni-subtext {
+    font-size: 18px;
+    color: #6b7280;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* Slider Logic */
+.uni-slider-wrapper {
+    overflow: hidden;
+    padding: 20px 0;
+}
+
+.uni-track {
+    display: flex;
+    gap: 30px;
+    transition: transform 0.5s ease-in-out;
+}
+
+/* Card Styling */
+.uni-card {
+    flex: 0 0 420px !important; 
+    min-width: 380px !important;
+    min-height: 600px !important; /* Forces a uniform minimum height */
+    background: #f9f7f4; /* Light beige from reference */
+    border-radius: 20px;
+    padding: 30px;
+   display: flex !important;
+    flex-direction: column !important;
+}
+
+.uni-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 20px;
+}
+
+.uni-card-header h3 {
+    font-size: 24px;
+    color: #111827;
+    max-width: 80%;
+}
+
+.uni-card-content {
+    display: flex !important;
+    flex-direction: column !important;
+    height: 100% !important;
+    flex-grow: 1 !important;
+}
+
+
+
+/* This targets the text section to ensure it doesn't push the image unevenly */
+.uni-card-content > p {
+    font-size: 15px;
+    color: #4b5563;
+    margin-bottom: 5px;
+    line-height: 1.4;
+    /* Create a minimum height for the text blocks so they are uniform */
+    min-height: 45px; 
+}
+
+.uni-icon-circle {
+    width: 55px;
+    height: 55px;
+    /* background: #38bdf8; Blue circle from reference */
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.uni-icon-circle img {
+    width: 40px;
+}
+
+.uni-card p {
+    font-size: 15px;
+    color: #4b5563;
+    margin-bottom: 12px;
+    line-height: 1.5;
+}
+
+.uni-image-box {
+   /* THIS IS THE MAGIC LINE: It pushes the image to the very bottom */
+    margin-top: auto !important; 
+    
+    width: 100%;
+    height: 200px;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.uni-image-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.uni-cta, .uni-cta-special {
+    display: block;
+    margin-top: 25px;
+    text-align: center;
+    padding: 12px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.uni-cta {
+    background: transparent;
+    border: 1px solid #111827;
+    color: #111827;
+}
+
+.uni-cta-special {
+    background: #e75500;
+    color: #fff;
+}
+
+/* Nav Buttons */
+.uni-nav-controls {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.uni-nav-btn {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    border: 1px solid #ddd;
+    background: #fff;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.3s;
+}
+
+.uni-nav-btn:hover {
+    background: #111827;
+    border-color: #111827;
+}
+
+.uni-nav-btn:hover img {
+    filter: invert(1);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .uni-card { flex: 0 0 calc(50% - 15px); }
+    .uni-headline { font-size: 32px; }
+}
+
+@media (max-width: 768px) {
+    .uni-card { flex: 0 0 100%; min-width: 100%; }
+}
+
+/* --- WORK ABROAD SECTION --- */
+.wa-section {
+    background-color: #0f172a; /* Dark navy/black background from reference */
+   padding: 60px 5% 60px 5%;
+    margin-top: 0px;
+}
+
+.wa-container {
+    max-width: 1240px;
+    margin: 0 auto;
+}
+
+.wa-header {
+    margin-bottom: 60px;
+}
+
+.wa-badge {
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.wa-dot {
+    width: 8px;
+    height: 8px;
+    background-color: #ef4444; /* Red dot from reference */
+    border-radius: 50%;
+}
+
+.wa-headline {
+    color: #ffffff;
+    font-size: 48px;
+    font-weight: 700;
+    line-height: 1.2;
+    max-width: 800px;
+    margin-bottom: 24px;
+}
+
+.wa-subtext {
+    color: #94a3b8;
+    font-size: 18px;
+    max-width: 750px;
+    line-height: 1.6;
+}
+
+/* White Main Card */
+.wa-main-card {
+    background: #ffffff;
+    border-radius: 30px;
+    padding: 50px;
+    margin-top: -20px;
+}
+
+.wa-step-container {
+    display: flex;
+    gap: 60px;
+    align-items: flex-start;
+}
+
+.wa-image-column {
+    flex: 1;
+}
+
+.wa-featured-img {
+    width: 100%;
+    border-radius: 20px;
+    object-fit: cover;
+    height: 380px;
+}
+
+.wa-content-column {
+    flex: 1;
+}
+
+.wa-step-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 20px;
+    margin-bottom: 30px;
+}
+
+.wa-step-header h3 {
+    font-size: 28px;
+    color: #1e293b;
+}
+
+.wa-step-arrow {
+    width: 24px;
+}
+
+/* List Items */
+.wa-step-item {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+/* Update the existing .wa-check and add the new icon class */
+.wa-check {
+    flex-shrink: 0;
+    width: 28px;        /* Size of the circle */
+    height: 28px;       /* Size of the circle */
+    background-color: #e0e0e0; /* Light grey background */
+    border-radius: 50%; /* Makes it circular */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: -2px;   /* Slight adjustment to align with text top */
+}
+
+.wa-tick-icon {
+    width: 19px;        /* Smaller icon size to fit inside the circle */
+    height: auto;
+    display: block;
+    object-fit: contain;
+}
+
+.wa-step-text strong {
+    display: block;
+    font-size: 18px;
+    color: #1e293b;
+    margin-bottom: 6px;
+}
+
+.wa-step-text p {
+    color: #64748b;
+    line-height: 1.5;
+    font-size: 15px;
+}
+
+.wa-secondary-img-box {
+    margin-top: 30px;
+    width: 100%;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.wa-small-img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+/* Mobile Responsive */
+@media (max-width: 1024px) {
+    .wa-step-container {
+        flex-direction: column;
+    }
+    
+    .wa-featured-img {
+        height: 350px;
+    }
+    
+    .wa-headline {
+        font-size: 36px;
+    }
+}
+
+@media (max-width: 768px) {
+    .wa-main-card {
+        padding: 30px 20px;
+    }
+}
+
+/* carousal 2 */
+/* Added CTA Button Styling */
+/* --- ROLE-BASED TRACKS SECTION --- */
+/* --- ROLE-BASED TRACKS SECTION --- */
+.role-section {
+    padding: 80px 5%;
+    background-color: #f5f5f5;
+    /* margin-top: 40px; */
+}
+
+.role-container {
+    max-width: 1600px; 
+    margin: 0 auto;
+    padding: 0 5%;
+}
+
+.role-header {
+    margin-bottom: 50px;
+    text-align: center;
+}
+
+.role-headline {
+    font-size: 42px;
+    color: #111827;
+    font-weight: 700;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.role-headline .highlight {
+    color: #f97316;
+}
+
+/* Carousel Track */
+.role-slider-container {
+    overflow-x: auto;
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none;  /* IE/Edge */
+    padding: 20px 0;
+}
+
+.role-slider-container::-webkit-scrollbar {
+    display: none; /* Chrome/Safari */
+}
+
+.role-track {
+    display: flex;
+    gap: 20px;
+    transition: all 0.5s ease;
+}
+
+/* Individual Cards */
+.role-card {
+    flex: 0 0 420px; /* Fixed width for carousel items */
+    min-height: 520px; 
+    background: #fdfdfd;
+    border: 1px solid #f1f5f9;
+    border-radius: 24px;
+    padding: 30px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+    display: flex;
+    flex-direction: column;
+}
+
+.role-tag {
+    background: #fff7ed;
+    color: #f97316;
+    padding: 10px 18px;
+    border-radius: 50px;
+    font-size: 15px;
+    font-weight: 600;
+    width: fit-content;
+    margin-bottom: 20px;
+}
+
+.role-card h3 {
+    font-size: 23px;
+    color: #1e293b;
+    margin-bottom: 25px;
+    line-height: 1.3;
+}
+
+.role-detail {
+    margin-bottom: 18px;
+}
+
+.role-label {
+    font-size: 15px;
+    font-weight: 700;
+    color: #94a3b8;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    display: block;
+    margin-bottom: 4px;
+}
+
+.role-detail p {
+    font-size: 16px;
+    color: #475569;
+    line-height: 1.5;
+}
+
+/* Outcome Box */
+.role-outcome-box {
+    margin-top: auto;
+    background: #1e293b;
+    padding: 20px;
+    border-radius: 16px;
+}
+
+.role-label-white {
+    font-size: 11px;
+    font-weight: 700;
+    color: #94a3b8;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 6px;
+}
+
+.role-outcome-box p {
+    color: #ffffff;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* Navigation Buttons at Bottom */
+.role-nav {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 50px;
+}
+
+.role-nav-btn {
+    width: 56px;
+    height: 56px;
+    background: #ffffff;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08); /* Soft grey shadow */
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.role-nav-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+}
+
+.role-nav-btn img {
+    width: 20px;
+    opacity: 0.7;
+}
+
+@media (max-width: 768px) {
+    .role-card {
+        flex: 0 0 300px;
+    }
+    .role-headline {
+        font-size: 32px;
+    }
+}
+
+/* Added CTA Button Styling */
+.role-cta {
+    display: block;
+    margin-top: 20px;
+    background: #ffffff;
+    border: 1px solid #111827;
+    color: #111827;
+    text-align: center;
+    padding: 12px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.role-cta:hover {
+    background: #111827;
+    color: #ffffff;
+}
+
+/* Ensure card stretches to fit CTA at the bottom */
+.role-card-inner {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
